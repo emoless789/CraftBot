@@ -1,0 +1,15 @@
+{
+	"schemaVersion": 1,
+	"id": "craftbot-gametest",
+	"version": "1.0.0",
+	"name": "CraftBot Game Tests",
+	"environment": "client",
+	"entrypoints": {
+		"fabric-client-gametest": [
+			"com.craftbot.gametest.CraftBotClientGameTest"
+		]
+	},
+	"depends": {
+		"craftbot": "*"
+	}
+}

@@ -1,0 +1,22 @@
+{
+	"schemaVersion": 1,
+	"id": "craftbot",
+	"version": "${version}",
+	"name": "CraftBot",
+	"description": "Client-side auto-mining bot: scans for ores, pathfinds, mines and collects.",
+	"environment": "client",
+	"entrypoints": {
+		"main": [
+			"com.craftbot.CraftBotMod"
+		],
+		"client": [
+			"com.craftbot.client.CraftBotClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

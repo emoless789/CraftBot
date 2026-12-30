@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#fafafa" />
+    <title>CraftBot</title>
+    <script>
+      // 首帧渲染前确定主题，避免深浅色闪烁；键名与 src/hooks/use-theme.ts 保持一致。
+      ;(function () {
+        var theme = "system"
+        try {
+          var stored = localStorage.getItem("craftbot-theme")
+          if (stored === "light" || stored === "dark" || stored === "system") theme = stored
+        } catch (e) {}
+        var dark =
+          theme === "dark" ||
+          (theme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches)
+        document.documentElement.classList.toggle("dark", dark)
+        var meta = document.querySelector('meta[name="theme-color"]')
+        if (meta) meta.setAttribute("content", dark ? "#0a0a0a" : "#fafafa")
+      })()
+      // 首帧前按已保存/浏览器语言设置 <html lang>；键名与 src/lib/i18n.tsx 保持一致。
+      ;(function () {
+        var locale = null
+        try {
+          locale = localStorage.getItem("craftbot-locale")
+        } catch (e) {}
+        if (locale !== "zh" && locale !== "en") {
+          locale = (navigator.language || "en").toLowerCase().indexOf("zh") === 0 ? "zh" : "en"
+        }
+        document.documentElement.lang = locale === "zh" ? "zh-CN" : "en"
+      })()
+    </script>
+    <script type="module" crossorigin src="/assets/index-D3DNgE67.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-Dl_DZoUm.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-L2in_KV1.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
